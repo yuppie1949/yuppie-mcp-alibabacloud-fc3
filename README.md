@@ -26,11 +26,14 @@ pip install yuppie-mcp-alibabacloud-fc3
 通过环境变量配置阿里云凭证与 FC3 端点：
 
 ```bash
-export FC_ACCESS_KEY_ID=your_access_key_id
-export FC_ACCESS_KEY_SECRET=your_access_key_secret
-export FC_ACCOUNT_ID=1234567890123456
-export FC_REGION=eu-central-1
+export ALIBABA_CLOUD_ACCESS_KEY_ID=your_access_key_id
+export ALIBABA_CLOUD_ACCESS_KEY_SECRET=your_access_key_secret
+export ALIBABA_CLOUD_ACCOUNT_ID=1234567890123456
 ```
+
+地域默认 `eu-central-1`，不用配；要操作其它地域的 FC 时再加 `ALIBABA_CLOUD_REGION`。
+
+> ⚠️ **不要用 `FC_` 前缀**：`FC_REGION`、`FC_ACCOUNT_ID` 是 Function Compute 的保留环境变量名，在 FC / AgentRun 上创建函数会直接报 `InvalidArgument: The environment variable name 'FC_REGION' is reserved`。代码只读 `ALIBABA_CLOUD_*`，不做 `FC_*` 兜底——否则在 FC 里会静默读到平台注入的「函数自己」的账号/地域。
 
 ### 运行
 
@@ -52,10 +55,9 @@ yuppie-mcp-alibabacloud-fc3
       "command": "uvx",
       "args": ["--refresh", "yuppie-mcp-alibabacloud-fc3"],
       "env": {
-        "FC_ACCESS_KEY_ID": "<your_access_key_id>",
-        "FC_ACCESS_KEY_SECRET": "<your_access_key_secret>",
-        "FC_ACCOUNT_ID": "<your_account_id>",
-        "FC_REGION": "eu-central-1"
+        "ALIBABA_CLOUD_ACCESS_KEY_ID": "<your_access_key_id>",
+        "ALIBABA_CLOUD_ACCESS_KEY_SECRET": "<your_access_key_secret>",
+        "ALIBABA_CLOUD_ACCOUNT_ID": "<your_account_id>"
       }
     }
   }
@@ -74,11 +76,11 @@ yuppie-mcp-alibabacloud-fc3
 
 | 变量 | 必填 | 默认值 | 说明 |
 |------|------|--------|------|
-| `FC_ACCESS_KEY_ID` | 是 | - | 阿里云 AccessKey ID（也兼容 `ALIBABA_CLOUD_ACCESS_KEY_ID`） |
-| `FC_ACCESS_KEY_SECRET` | 是 | - | 阿里云 AccessKey Secret（也兼容 `ALIBABA_CLOUD_ACCESS_KEY_SECRET`） |
-| `FC_SECURITY_TOKEN` | 否 | - | STS 临时凭证 Token（也兼容 `ALIBABA_CLOUD_SECURITY_TOKEN`） |
-| `FC_ACCOUNT_ID` | 是 | - | 阿里云主账号 ID，自动拼接端点 `<account_id>.<region>.fc.aliyuncs.com`（兼容 `ALIBABA_CLOUD_ACCOUNT_ID`） |
-| `FC_REGION` | 是 | - | 默认地域，如 `eu-central-1`（兼容 `REGION`） |
+| `ALIBABA_CLOUD_ACCESS_KEY_ID` | 是 | - | 阿里云 AccessKey ID |
+| `ALIBABA_CLOUD_ACCESS_KEY_SECRET` | 是 | - | 阿里云 AccessKey Secret |
+| `ALIBABA_CLOUD_SECURITY_TOKEN` | 否 | - | STS 临时凭证 Token |
+| `ALIBABA_CLOUD_ACCOUNT_ID` | 是 | - | 阿里云主账号 ID，自动拼接端点 `<account_id>.<region>.fc.aliyuncs.com` |
+| `ALIBABA_CLOUD_REGION` | 否 | `eu-central-1` | 要操作其它地域的 FC 时才需要设置 |
 | `MCP_TRANSPORT` | 否 | `stdio` | 传输协议：`stdio` 或 `streamable-http` |
 | `MCP_HOST` | 否 | `127.0.0.1` | `streamable-http` 模式监听地址 |
 | `MCP_PORT` | 否 | `8000` | `streamable-http` 模式监听端口 |
@@ -100,7 +102,7 @@ uv run --extra dev mypy packages
 
 ```bash
 # 方式1: 直接通过环境变量运行
-FC_ACCESS_KEY_ID=xxx FC_ACCESS_KEY_SECRET=xxx FC_ACCOUNT_ID=xxx FC_REGION=eu-central-1 uv run yuppie-mcp-alibabacloud-fc3
+ALIBABA_CLOUD_ACCESS_KEY_ID=xxx ALIBABA_CLOUD_ACCESS_KEY_SECRET=xxx ALIBABA_CLOUD_ACCOUNT_ID=xxx uv run yuppie-mcp-alibabacloud-fc3
 
 # 方式2: 使用 .env 文件（推荐）
 # 先 cp .env.example .env 并填入真实凭证，然后：

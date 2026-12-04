@@ -128,9 +128,7 @@ class AliyunFC3Client:
             resp_headers = getattr(resp, "headers", None) or {}
             request_id = _header_get(resp_headers, "x-fc-request-id")
             returned_task_id = (
-                _header_get(resp_headers, "x-fc-async-task-id")
-                or async_task_id
-                or request_id
+                _header_get(resp_headers, "x-fc-async-task-id") or async_task_id or request_id
             )
             return {
                 "success": True,
