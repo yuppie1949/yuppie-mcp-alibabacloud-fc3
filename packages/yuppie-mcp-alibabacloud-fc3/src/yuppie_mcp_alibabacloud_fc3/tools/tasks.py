@@ -53,7 +53,9 @@ class InvokeAsyncInput(BaseModel):
         description="自定义异步任务 ID（可选，用于幂等防重；不传则由平台自动生成 requestId）",
     )
     qualifier: Optional[str] = Field(None, description="版本或别名（默认 LATEST）")
-    region: Optional[str] = Field(None, description="目标地域（可选，覆盖默认 FC_REGION）")
+    region: Optional[str] = Field(
+        None, description="目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"
+    )
 
 
 class InvokeSyncInput(BaseModel):
@@ -64,7 +66,9 @@ class InvokeSyncInput(BaseModel):
         None, description="传入函数的事件载荷（JSON 字典或字符串）"
     )
     qualifier: Optional[str] = Field(None, description="版本或别名（默认 LATEST）")
-    region: Optional[str] = Field(None, description="目标地域（可选，覆盖默认 FC_REGION）")
+    region: Optional[str] = Field(
+        None, description="目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"
+    )
 
 
 class GetAsyncTaskInput(BaseModel):
@@ -73,7 +77,9 @@ class GetAsyncTaskInput(BaseModel):
     function_name: str = Field(..., min_length=1, description="FC3 函数名")
     task_id: str = Field(..., min_length=1, description="异步任务 ID（或平台返回的 requestId）")
     qualifier: Optional[str] = Field(None, description="版本或别名（默认 LATEST）")
-    region: Optional[str] = Field(None, description="目标地域（可选，覆盖默认 FC_REGION）")
+    region: Optional[str] = Field(
+        None, description="目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"
+    )
 
 
 class ListAsyncTasksInput(BaseModel):
@@ -104,7 +110,9 @@ class ListAsyncTasksInput(BaseModel):
         None, description="按时间排序方式（asc / desc）"
     )
     include_payload: Optional[bool] = Field(None, description="是否返回原始 taskPayload")
-    region: Optional[str] = Field(None, description="目标地域（可选，覆盖默认 FC_REGION）")
+    region: Optional[str] = Field(
+        None, description="目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"
+    )
 
 
 class StopAsyncTaskInput(BaseModel):
@@ -113,7 +121,9 @@ class StopAsyncTaskInput(BaseModel):
     function_name: str = Field(..., min_length=1, description="FC3 函数名")
     task_id: str = Field(..., min_length=1, description="要停止的异步任务 ID")
     qualifier: Optional[str] = Field(None, description="版本或别名（默认 LATEST）")
-    region: Optional[str] = Field(None, description="目标地域（可选，覆盖默认 FC_REGION）")
+    region: Optional[str] = Field(
+        None, description="目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"
+    )
 
 
 # ── 格式化辅助 ──

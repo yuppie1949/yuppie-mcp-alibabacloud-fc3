@@ -42,7 +42,7 @@ async def tool_invoke_async(
         "自定义异步任务 ID（可选，用于幂等防重；不传则自动返回平台 requestId）",
     ] = None,
     qualifier: Annotated[Optional[str], "版本或别名（默认 LATEST）"] = None,
-    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 FC_REGION）"] = None,
+    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"] = None,
 ) -> str:
     """异步调用 FC3 函数（x-fc-invocation-type: Async），立即返回 task_id / request_id。"""
     return await tasks.invoke_async(
@@ -73,7 +73,7 @@ async def tool_invoke_sync(
         "传入函数的事件载荷（JSON 字典或字符串）",
     ] = None,
     qualifier: Annotated[Optional[str], "版本或别名（默认 LATEST）"] = None,
-    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 FC_REGION）"] = None,
+    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"] = None,
 ) -> str:
     """同步调用 FC3 函数（适合短耗时查询，如 action=get），等待执行完成并返回响应体。"""
     return await tasks.invoke_sync(
@@ -100,7 +100,7 @@ async def tool_get_async_task(
     function_name: Annotated[str, "FC3 函数名"],
     task_id: Annotated[str, "异步任务 ID（或平台返回的 requestId）"],
     qualifier: Annotated[Optional[str], "版本或别名（默认 LATEST）"] = None,
-    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 FC_REGION）"] = None,
+    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"] = None,
 ) -> str:
     """查询单个 FC3 异步任务的状态、起止时间、耗时、错误信息与事件时间轴。"""
     return await tasks.get_async_task(
@@ -152,7 +152,7 @@ async def tool_list_async_tasks(
         Optional[Literal["asc", "desc"]], "按时间排序方式（asc / desc）"
     ] = None,
     include_payload: Annotated[Optional[bool], "是否返回原始 taskPayload"] = None,
-    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 FC_REGION）"] = None,
+    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"] = None,
 ) -> str:
     """按状态、前缀或时间范围分页列出 FC3 函数的异步任务。"""
     return await tasks.list_async_tasks(
@@ -186,7 +186,7 @@ async def tool_stop_async_task(
     function_name: Annotated[str, "FC3 函数名"],
     task_id: Annotated[str, "要停止的异步任务 ID"],
     qualifier: Annotated[Optional[str], "版本或别名（默认 LATEST）"] = None,
-    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 FC_REGION）"] = None,
+    region: Annotated[Optional[str], "目标地域（可选，覆盖默认 ALIBABA_CLOUD_REGION）"] = None,
 ) -> str:
     """强制停止正在执行或排队中的 FC3 异步任务。"""
     return await tasks.stop_async_task(
