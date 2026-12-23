@@ -50,4 +50,5 @@ packages = ["src/yuppie_mcp_alibabacloud_fc3"]
 include = [
     "/src",
     "/pyproject.toml",
+    "/README.md",
 ]
